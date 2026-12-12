@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
-import numpy as np, pandas as pd, streamlit as st
+import numpy as np
+import streamlit as st
 from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -12,7 +13,7 @@ st.warning("Research prototype for clinical decision support only. It is NOT a m
            "and must not replace review by a qualified radiologist.")
 cls_path = st.sidebar.text_input("Classifier weights", str(ROOT / "models/cls_best.pt"))
 seg_path = st.sidebar.text_input("Segmentation weights", str(ROOT / "models/seg_best.pt"))
-show_seg = st.sidebar.checkbox("Show segmentation", True)
+show_seg = st.sidebar.checkbox("Show segmentation", False)
 
 
 @st.cache_resource
@@ -46,4 +47,5 @@ if f:
     st.subheader(f"Prediction: {r['pred']}  (confidence {r['conf']:.1%})")
     if r["conf"] < 0.6:
         st.warning("Low confidence: treat this result with extra caution.")
+    import pandas as pd
     st.bar_chart(pd.Series(r["probs"], name="probability"))
