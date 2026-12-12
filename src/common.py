@@ -1,6 +1,4 @@
 import cv2, numpy as np, torch, torch.nn as nn, timm
-import albumentations as A
-from albumentations.pytorch import ToTensorV2
 from torch.utils.data import Dataset
 
 NORM = dict(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))
@@ -32,6 +30,8 @@ def crop_brain(im, pad=8):
 
 
 def cls_transforms(size, train):
+    import albumentations as A
+    from albumentations.pytorch import ToTensorV2
     t = [A.Resize(size, size)]
     if train:
         t += [A.HorizontalFlip(p=0.5),
@@ -42,6 +42,8 @@ def cls_transforms(size, train):
 
 
 def seg_transforms(size, train):
+    import albumentations as A
+    from albumentations.pytorch import ToTensorV2
     t = [A.Resize(size, size)]
     if train:
         t += [A.HorizontalFlip(p=0.5),
