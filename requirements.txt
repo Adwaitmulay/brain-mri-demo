@@ -1,3 +1,4 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 torch
 torchvision
 timm
@@ -5,14 +6,7 @@ segmentation-models-pytorch
 albumentations
 grad-cam
 opencv-python-headless
-scikit-learn
-pandas
 numpy
-matplotlib
-seaborn
-h5py
-tqdm
+pandas
 pillow
 streamlit
-kagglehub
-requests
